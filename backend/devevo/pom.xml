@@ -11,7 +11,7 @@
 	<groupId>com.example</groupId>
 	<artifactId>devevo</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
+	<name>Dev Evo</name>
 	<description/>
 	<url/>
 	<licenses>
@@ -93,6 +93,26 @@
 
 	<build>
 		<plugins>
+		<plugin>
+    <groupId>org.flywaydb</groupId>
+    <artifactId>flyway-maven-plugin</artifactId>
+    <configuration>
+        <url>jdbc:postgresql://localhost:5432/devevo</url>
+        <user>postgres</user>
+        <password></password>
+        <locations>
+            <location>filesystem:src/main/resources/db/migration</location>
+        </locations>
+    </configuration>
+    <dependencies>
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-database-postgresql</artifactId>
+            <version>${flyway.version}</version>
+        </dependency>
+    </dependencies>
+</plugin>
+
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
